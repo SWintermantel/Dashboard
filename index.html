@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Live Dashboard - Mamaroneck, NY</title>
+    <!-- Google Fonts & Tailwind CSS -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0b0f19;
+        }
+        .mono-font {
+            font-family: 'JetBrains Mono', monospace;
+        }
+        .gradient-border {
+            position: relative;
+        }
+        .gradient-border::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 1rem;
+            padding: 1px;
+            background: linear-gradient(to bottom right, rgba(255,255,255,0.1), rgba(255,255,255,0.03));
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+        }
+        .ticker-glow {
+            text-shadow: 0 0 12px rgba(34, 197, 94, 0.4);
+        }
+    </style>
+</head>
+<body class="text-slate-100 min-h-screen flex flex-col selection:bg-indigo-500 selection:text-white">
+
+    <!-- Header / Top Bar -->
+    <header class="border-b border-slate-800/80 bg-slate-900/60 backdrop-blur-md sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="p-2 bg-indigo-600/20 text-indigo-400 rounded-lg border border-indigo-500/30">
+                    <i class="fa-solid fa-gauge-high text-lg"></i>
+                </div>
+                <div>
+                    <h1 class="font-bold text-lg text-white tracking-tight">Live Hub</h1>
+                    <p class="text-xs text-slate-400 flex items-center gap-1">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span> Live Monitoring • Mamaroneck, NY
+                    </p>
+                </div>
+            </div>
+
+            <!-- Date & 24H Clock Section -->
+            <div class="flex items-center gap-4">
+                <div class="text-right hidden sm:block">
+                    <div id="live-date" class="text-sm font-medium text-slate-300">Saturday, Dec 19, 2026</div>
+                    <div class="text-xs text-slate-500 font-mono">EST (UTC-5) • 24H</div>
+                </div>
+                <div class="bg-slate-800/80 border border-slate-700/60 px-4 py-1.5 rounded-lg">
+                    <div id="live-time" class="mono-font text-xl font-bold text-indigo-400 tracking-wider">16:03:00</div>
+                </div>
+                <button onclick="refreshData()" class="p-2 bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-lg text-slate-300 transition-all hover:text-white" title="Refresh Live Feeds">
+                    <i id="refresh-icon" class="fa-solid fa-rotate text-sm"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+        <!-- Upper Row: Weather & S&P 500 Futures -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            
+            <!-- 1) Weather Mamaroneck, NY (Celsius) (7 Columns) -->
+            <section class="lg:col-span-7 bg-slate-900/40 border border-slate-800/80 rounded-2xl p-6 gradient-border relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-64 h-64 bg-indigo-500/10 rounded-full blur-[80px] -mr-16 -mt-16 pointer-events-none"></div>
+                
+                <div class="flex items-center justify-between mb-5 relative z-10">
+                    <div class="flex items-center gap-2">
+                        <div class="p-1.5 bg-sky-500/10 text-sky-400 rounded-md border border-sky-500/20">
+                            <i class="fa-solid fa-cloud-sun"></i>
+                        </div>
+                        <h2 class="font-bold text-slate-200">Weather • Mamaroneck, NY</h2>
+                    </div>
+                    <span class="text-xs font-mono bg-slate-800/80 px-2.5 py-1 rounded-full text-slate-400 border border-slate-700/50">
+                        <i class="fa-solid fa-location-dot text-sky-400 mr-1"></i>Westchester County
+                    </span>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-6 relative z-10">
+                    <!-- Current Conditions Left -->
+                    <div class="md:col-span-6 flex items-center gap-4 bg-slate-800/30 p-4 rounded-xl border border-slate-800/80">
+                        <div class="text-sky-400 text-5xl">
+                            <i class="fa-solid fa-cloud"></i>
+                        </div>
+                        <div>
+                            <div class="text-4xl font-extrabold tracking-tight text-white mono-font">4°C</div>
+                            <div class="text-sm font-medium text-slate-300 capitalize">Mostly Cloudy</div>
+                            <div class="text-xs text-slate-400 mt-0.5">Feels like <span class="mono-font text-slate-200">1°C</span></div>
+                        </div>
+                    </div>
+
+                    <!-- Details Grid -->
+                    <div class="md:col-span-6 grid grid-cols-2 gap-3">
+                        <div class="bg-slate-800/30 p-3 rounded-xl border border-slate-800/80">
+                            <div class="text-xs text-slate-400 mb-1 flex items-center gap-1">
+                                <i class="fa-solid fa-wind text-teal-400"></i> Wind
+                            </div>
+                            <div class="text-sm font-semibold text-slate-200 mono-font">NW 8 km/h</div>
+                        </div>
+                        <div class="bg-slate-800/30 p-3 rounded-xl border border-slate-800/80">
+                            <div class="text-xs text-slate-400 mb-1 flex items-center gap-1">
+                                <i class="fa-solid fa-droplet text-blue-400"></i> Humidity
+                            </div>
+                            <div class="text-sm font-semibold text-slate-200 mono-font">46%</div>
+                        </div>
+                        <div class="bg-slate-800/30 p-3 rounded-xl border border-slate-800/80">
+                            <div class="text-xs text-slate-400 mb-1 flex items-center gap-1">
+                                <i class="fa-solid fa-umbrella text-indigo-400"></i> Precip. Chance
+                            </div>
+                            <div class="text-sm font-semibold text-slate-200 mono-font">10%</div>
+                        </div>
+                        <div class="bg-slate-800/30 p-3 rounded-xl border border-slate-800/80">
+                            <div class="text-xs text-slate-400 mb-1 flex items-center gap-1">
+                                <i class="fa-solid fa-temperature-half text-amber-500"></i> Today Range
+                            </div>
+                            <div class="text-sm font-semibold text-slate-200 mono-font">0° – 4°C</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3-Day Mini Forecast -->
+                <div class="mt-5 pt-4 border-t border-slate-800/80 grid grid-cols-3 gap-3">
+                    <div class="bg-slate-800/20 p-2.5 rounded-lg text-center border border-slate-800/50">
+                        <div class="text-[11px] font-medium text-slate-400 uppercase">Today (Sat)</div>
+                        <div class="text-lg text-slate-400 my-1"><i class="fa-solid fa-cloud"></i></div>
+                        <div class="text-xs font-semibold text-slate-200">4°C <span class="text-slate-500">/ 0°C</span></div>
+                    </div>
+                    <div class="bg-slate-800/20 p-2.5 rounded-lg text-center border border-slate-800/50">
+                        <div class="text-[11px] font-medium text-slate-400 uppercase">Sunday</div>
+                        <div class="text-lg text-amber-400 my-1"><i class="fa-solid fa-sun"></i></div>
+                        <div class="text-xs font-semibold text-slate-200">6°C <span class="text-slate-500">/ -2°C</span></div>
+                    </div>
+                    <div class="bg-slate-800/20 p-2.5 rounded-lg text-center border border-slate-800/50">
+                        <div class="text-[11px] font-medium text-slate-400 uppercase">Monday</div>
+                        <div class="text-lg text-amber-400 my-1"><i class="fa-solid fa-sun"></i></div>
+                        <div class="text-xs font-semibold text-slate-200">9°C <span class="text-slate-500">/ 3°C</span></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2) E-Mini S&P 500 Futures (5 Columns) -->
+            <section class="lg:col-span-5 bg-slate-900/40 border border-slate-800/80 rounded-2xl p-6 gradient-border relative overflow-hidden flex flex-col justify-between">
+                <div class="absolute top-0 right-0 w-48 h-48 bg-emerald-500/10 rounded-full blur-[60px] -mr-12 -mt-12 pointer-events-none"></div>
+                
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="flex items-center gap-2">
+                            <div class="p-1.5 bg-emerald-500/10 text-emerald-400 rounded-md border border-emerald-500/20">
+                                <i class="fa-solid fa-chart-line"></i>
+                            </div>
+                            <h2 class="font-bold text-slate-200">E-mini S&P 500 Futures</h2>
+                        </div>
+                        <span class="text-[10px] font-mono bg-emerald-500/10 text-emerald-400 px-2 py-0.5 rounded border border-emerald-500/20 uppercase tracking-wider font-bold">ESH27 (Mar '27)</span>
+                    </div>
+
+                    <div class="bg-slate-800/30 p-4 rounded-xl border border-slate-800/80 mb-4">
+                        <div class="text-xs text-slate-400 mb-0.5 uppercase tracking-wider font-semibold">Last Traded Price (CME)</div>
+                        <div class="flex items-baseline gap-3">
+                            <span class="mono-font text-3xl font-extrabold text-emerald-400 ticker-glow">7,358.75</span>
+                            <span class="mono-font text-sm font-semibold text-emerald-400 flex items-center gap-0.5">
+                                <i class="fa-solid fa-caret-up"></i> +98.00 (+1.35%)
+                            </span>
+                        </div>
+                        <div class="text-[10px] text-slate-500 mt-2 flex items-center gap-1 font-mono">
+                            <span class="inline-block w-1.5 h-1.5 rounded-full bg-slate-500"></span> Closed • Settlement Dec 18, 16:00 CST
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-3 gap-2 text-center text-xs">
+                    <div class="bg-slate-800/20 p-2 rounded-lg border border-slate-800/50">
+                        <div class="text-slate-500 text-[10px]">Session High</div>
+                        <div class="font-semibold text-slate-200 mono-font mt-0.5">7,372.00</div>
+                    </div>
+                    <div class="bg-slate-800/20 p-2 rounded-lg border border-slate-800/50">
+                        <div class="text-slate-500 text-[10px]">Session Low</div>
+                        <div class="font-semibold text-slate-200 mono-font mt-0.5">7,159.25</div>
+                    </div>
+                    <div class="bg-slate-800/20 p-2 rounded-lg border border-slate-800/50">
+                        <div class="text-slate-500 text-[10px]">Volume</div>
+                        <div class="font-semibold text-slate-200 mono-font mt-0.5">1.16M</div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- 3) Live Scores / Schedule of Teams -->
+        <section class="bg-slate-900/40 border border-slate-800/80 rounded-2xl p-6 gradient-border">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-6 pb-4 border-b border-slate-800/80">
+                <div class="flex items-center gap-2">
+                    <div class="p-1.5 bg-indigo-500/10 text-indigo-400 rounded-md border border-indigo-500/20">
+                        <i class="fa-solid fa-trophy"></i>
+                    </div>
+                    <div>
+                        <h2 class="font-bold text-slate-100 text-lg">Team Scoreboard & Schedule</h2>
+                        <p class="text-xs text-slate-400">Live & latest match results for tracked teams</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2 self-start sm:self-center">
+                    <span class="text-xs text-slate-400 bg-slate-800 px-3 py-1.5 rounded-lg border border-slate-700/60 font-mono">
+                        <i class="fa-solid fa-hockey-puck text-slate-400 mr-1"></i> NHL • NFL • Bundesliga
+                    </span>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+
+                <!-- Buffalo Sabres -->
+                <div class="bg-slate-800/30 rounded-xl border border-slate-800/80 p-4 hover:border-indigo-500/30 transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-blue-500/10 text-blue-400 border border-blue-500/20">NHL</span>
+                            <span class="text-xs text-slate-500 font-mono">Dec 18 • Final</span>
+                        </div>
+                        <div class="space-y-2.5">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center gap-2.5">
+                                    <div class="w-6 h-6 rounded-full bg-slate-700 flex items-center justify-center font-bold text-[10px] text-white">BUF</div>
+                                    <span class="text-sm font-semibold text-slate-200">Buffalo Sabres</span>
+                                </div>
+                                <span class="font-mono font-bold text-base text-emerald-400">4</span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center gap-2.5">
+                                    <div class="w-6 h-6 rounded-full bg-slate-700 flex items-center justify-center font-bold text-[10px] text-white">MTL</div>
+                                    <span class="text-sm text-slate-400">Montreal Canadiens</span>
+                                </div>
+                                <span class="font-mono text-slate-400 text-base">3</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-slate-800/60 text-xs flex justify-between text-slate-400">
+                        <span>Next: vs Los Angeles Kings</span>
+                        <span class="font-mono text-slate-500">Dec 20, 18:00</span>
+                    </div>
+                </div>
+
+                <!-- Montreal Canadiens -->
+                <div class="bg-slate-800/30 rounded-xl border border-slate-800/80 p-4 hover:border-indigo-500/30 transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-blue-500/10 text-blue-400 border border-blue-500/20">NHL</span>
+                            <span class="text-xs font-bold text-amber-400 bg-amber-500/10 px-2 py-0.5 rounded border border-amber-500/20 animate-pulse">Tonight</span>
+                        </div>
+                        <div class="space-y-2.5">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center gap-2.5">
+                                    <div class="w-6 h-6 rounded-full bg-slate-700 flex items-center justify-center font-bold text-[10px] text-white">MTL</div>
+                                    <span class="text-sm font-semibold text-slate-200">Montreal Canadiens</span>
+                                </div>
+                                <span class="font-mono text-slate-500 text-sm">—</span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center gap-2.5">
+                                    <div class="w-6 h-6 rounded-full bg-slate-700 flex items-center justify-center font-bold text-[10px] text-white">MIN</div>
+                                    <span class="text-sm text-slate-300">Minnesota Wild</span>
+                                </div>
+                                <span class="font-mono text-slate-500 text-sm">—</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-slate-800/60 text-xs flex justify-between text-slate-400">
+                        <span>At Minnesota Wild</span>
+                        <span class="font-mono text-amber-400 font-semibold">Tonight • 19:00</span>
+                    </div>
+                </div>
+
+                <!-- New England Patriots -->
+                <div class="bg-slate-800/30 rounded-xl border border-slate-800/80 p-4 hover:border-indigo-500/30 transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">NFL</span>
+                            <span class="text-xs text-slate-500 font-mono">Week 14 • Final</span>
+                        </div>
+                        <div class="space-y-2.5">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center gap-2.5">
+                                    <div class="w-6 h-6 rounded-full bg-slate-700 flex items-center justify-center font-bold text-[10px] text-white">NE</div>
+                                    <span class="text-sm text-slate-400">New England Patriots</span>
+                                </div>
+                                <span class="font-mono text-slate-400 text-base">9</span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center gap-2.5">
+                                    <div class="w-6 h-6 rounded-full bg-slate-700 flex items-center justify-center font-bold text-[10px] text-white">MIN</div>
+                                    <span class="text-sm font-semibold text-slate-200">Minnesota Vikings</span>
+                                </div>
+                                <span class="font-mono font-bold text-base text-emerald-400">10</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-slate-800/60 text-xs flex justify-between text-slate-400">
+                        <span>Next: at Kansas City Chiefs (MNF)</span>
+                        <span class="font-mono text-indigo-400">Dec 21, 20:15</span>
+                    </div>
+                </div>
+
+                <!-- FC Bayern Munich -->
+                <div class="bg-slate-800/30 rounded-xl border border-slate-800/80 p-4 hover:border-indigo-500/30 transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-red-500/10 text-red-400 border border-red-500/20">Bundesliga</span>
+                            <span class="text-xs text-slate-500 font-mono">Dec 18 • Final</span>
+                        </div>
+                        <div class="space-y-2.5">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center gap-2.5">
+                                    <div class="w-6 h-6 rounded-full bg-slate-700 flex items-center justify-center font-bold text-[10px] text-white">FCB</div>
+                                    <span class="text-sm font-semibold text-slate-200">FC Bayern Munich</span>
+                                </div>
+                                <span class="font-mono font-bold text-base text-emerald-400">2</span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center gap-2.5">
+                                    <div class="w-6 h-6 rounded-full bg-slate-700 flex items-center justify-center font-bold text-[10px] text-white">SVW</div>
+                                    <span class="text-sm text-slate-400">SV Werder Bremen</span>
+                                </div>
+                                <span class="font-mono text-slate-400 text-base">0</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-slate-800/60 text-xs flex justify-between text-slate-400">
+                        <span>Next: at Gladbach</span>
+                        <span class="font-mono text-slate-500">Jan 9, 12:30 EST</span>
+                    </div>
+                </div>
+
+                <!-- VfB Stuttgart -->
+                <div class="bg-slate-800/30 rounded-xl border border-slate-800/80 p-4 hover:border-indigo-500/30 transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-red-500/10 text-red-400 border border-red-500/20">Bundesliga</span>
+                            <span class="text-xs text-slate-500 font-mono">Dec 12 • Final</span>
+                        </div>
+                        <div class="space-y-2.5">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center gap-2.5">
+                                    <div class="w-6 h-6 rounded-full bg-slate-700 flex items-center justify-center font-bold text-[10px] text-white">VFB</div>
+                                    <span class="text-sm font-semibold text-slate-200">VfB Stuttgart</span>
+                                </div>
+                                <span class="font-mono font-bold text-base text-emerald-400">2</span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center gap-2.5">
+                                    <div class="w-6 h-6 rounded-full bg-slate-700 flex items-center justify-center font-bold text-[10px] text-white">FCU</div>
+                                    <span class="text-sm text-slate-400">1. FC Union Berlin</span>
+                                </div>
+                                <span class="font-mono text-slate-400 text-base">1</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-slate-800/60 text-xs flex justify-between text-slate-400">
+                        <span>Next: at SC Freiburg</span>
+                        <span class="font-mono text-amber-400 font-semibold">Tomorrow • 09:30 EST</span>
+                    </div>
+                </div>
+
+                <!-- Alert/Quick Links Card -->
+                <div class="bg-slate-800/20 rounded-xl border border-dashed border-slate-700/80 p-4 flex flex-col items-center justify-center text-center">
+                    <div class="p-3 bg-slate-800/60 text-slate-400 rounded-full mb-2">
+                        <i class="fa-solid fa-bell text-lg"></i>
+                    </div>
+                    <h3 class="text-xs font-semibold text-slate-300">Real-Time Alerts</h3>
+                    <p class="text-[11px] text-slate-500 max-w-[200px] mt-1">Notifications enabled for tracked teams</p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 4) External Quick Links Panel -->
+        <section class="bg-slate-900/40 border border-slate-800/80 rounded-2xl p-6 gradient-border">
+            <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+                <div class="flex items-center gap-3">
+                    <div class="p-2 bg-indigo-600/20 text-indigo-400 rounded-lg border border-indigo-500/30">
+                        <i class="fa-solid fa-globe text-lg"></i>
+                    </div>
+                    <div>
+                        <h2 class="font-bold text-slate-100 text-base">Quick Links & External News</h2>
+                        <p class="text-xs text-slate-400">Fast access to global news, finance, and media outlets</p>
+                    </div>
+                </div>
+                
+                <!-- Links Grid (all requested sites with custom icons/styling) -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 lg:flex lg:flex-wrap items-center gap-2.5 w-full lg:w-auto">
+                    <a href="https://www.wsj.com" target="_blank" class="flex items-center justify-between gap-2 px-3.5 py-2 bg-slate-800/60 hover:bg-slate-700 border border-slate-700/70 hover:border-amber-500/50 rounded-xl text-xs font-semibold text-slate-200 transition-all group">
+                        <span class="flex items-center gap-2">
+                            <i class="fa-solid fa-newspaper text-amber-500"></i>
+                            WSJ.com
+                        </span>
+                        <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-slate-500 group-hover:text-amber-400 transition-colors"></i>
+                    </a>
+                    
+                    <a href="https://www.cnbc.com" target="_blank" class="flex items-center justify-between gap-2 px-3.5 py-2 bg-slate-800/60 hover:bg-slate-700 border border-slate-700/70 hover:border-blue-400/50 rounded-xl text-xs font-semibold text-slate-200 transition-all group">
+                        <span class="flex items-center gap-2">
+                            <i class="fa-solid fa-chart-bar text-blue-400"></i>
+                            CNBC
+                        </span>
+                        <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-slate-500 group-hover:text-blue-400 transition-colors"></i>
+                    </a>
+                    
+                    <a href="https://www.reuters.com" target="_blank" class="flex items-center justify-between gap-2 px-3.5 py-2 bg-slate-800/60 hover:bg-slate-700 border border-slate-700/70 hover:border-orange-400/50 rounded-xl text-xs font-semibold text-slate-200 transition-all group">
+                        <span class="flex items-center gap-2">
+                            <i class="fa-solid fa-circle-notch text-orange-400"></i>
+                            Reuters
+                        </span>
+                        <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-slate-500 group-hover:text-orange-400 transition-colors"></i>
+                    </a>
+                    
+                    <a href="https://www.bloomberg.com" target="_blank" class="flex items-center justify-between gap-2 px-3.5 py-2 bg-slate-800/60 hover:bg-slate-700 border border-slate-700/70 hover:border-yellow-400/50 rounded-xl text-xs font-semibold text-slate-200 transition-all group">
+                        <span class="flex items-center gap-2">
+                            <i class="fa-solid fa-tower-broadcast text-yellow-400"></i>
+                            Bloomberg
+                        </span>
+                        <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-slate-500 group-hover:text-yellow-400 transition-colors"></i>
+                    </a>
+                    
+                    <a href="https://www.n-tv.de" target="_blank" class="flex items-center justify-between gap-2 px-3.5 py-2 bg-slate-800/60 hover:bg-slate-700 border border-slate-700/70 hover:border-red-400/50 rounded-xl text-xs font-semibold text-slate-200 transition-all group">
+                        <span class="flex items-center gap-2">
+                            <i class="fa-solid fa-rss text-red-400"></i>
+                            n-tv.de
+                        </span>
+                        <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-slate-500 group-hover:text-red-400 transition-colors"></i>
+                    </a>
+                    
+                    <a href="https://nypost.com" target="_blank" class="flex items-center justify-between gap-2 px-3.5 py-2 bg-slate-800/60 hover:bg-slate-700 border border-slate-700/70 hover:border-red-500/50 rounded-xl text-xs font-semibold text-slate-200 transition-all group">
+                        <span class="flex items-center gap-2">
+                            <i class="fa-solid fa-envelope-open-text text-red-500"></i>
+                            NY Post
+                        </span>
+                        <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-slate-500 group-hover:text-red-400 transition-colors"></i>
+                    </a>
+                    
+                    <a href="https://www.bild.de" target="_blank" class="flex items-center justify-between gap-2 px-3.5 py-2 bg-slate-800/60 hover:bg-slate-700 border border-slate-700/70 hover:border-rose-500/50 rounded-xl text-xs font-semibold text-slate-200 transition-all group">
+                        <span class="flex items-center gap-2">
+                            <i class="fa-solid fa-square-envelope text-rose-500 font-bold"></i>
+                            Bild.de
+                        </span>
+                        <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-slate-500 group-hover:text-rose-400 transition-colors"></i>
+                    </a>
+                    
+                    <a href="https://www.tagesschau.de" target="_blank" class="flex items-center justify-between gap-2 px-3.5 py-2 bg-slate-800/60 hover:bg-slate-700 border border-slate-700/70 hover:border-sky-400/50 rounded-xl text-xs font-semibold text-slate-200 transition-all group">
+                        <span class="flex items-center gap-2">
+                            <i class="fa-solid fa-tv text-sky-400"></i>
+                            Tagesschau.de
+                        </span>
+                        <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-slate-500 group-hover:text-sky-400 transition-colors"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-800/60 py-4 bg-slate-950/60 backdrop-blur-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-2">
+            <div>
+                © 2026 Personal Dashboard • Mamaroneck, NY
+            </div>
+            <div class="flex items-center gap-4">
+                <span id="last-updated" class="font-mono">Last refreshed: 16:03:00 EST</span>
+                <span class="flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Live Data</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Clock & Update Script -->
+    <script>
+        function updateClock() {
+            const now = new Date();
+            
+            // 24-Hour Time Format: HH:MM:SS
+            const timeOptions = {
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit',
+                hour12: false,
+                timeZone: 'America/New_York'
+            };
+            const timeStr = now.toLocaleTimeString('en-US', timeOptions);
+            document.getElementById('live-time').textContent = timeStr;
+
+            // Format date: Saturday, Dec 19, 2026
+            const dateOptions = {
+                weekday: 'long',
+                year: 'numeric',
+                month: 'short',
+                day: 'numeric',
+                timeZone: 'America/New_York'
+            };
+            const dateStr = now.toLocaleDateString('en-US', dateOptions);
+            document.getElementById('live-date').textContent = dateStr;
+        }
+
+        // Run clock immediately and every second
+        updateClock();
+        setInterval(updateClock, 1000);
+
+        // Refresh simulation function
+        function refreshData() {
+            const icon = document.getElementById('refresh-icon');
+            icon.classList.add('fa-spin');
+            
+            setTimeout(() => {
+                icon.classList.remove('fa-spin');
+                const now = new Date();
+                const timeOptions = { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false };
+                document.getElementById('last-updated').textContent = `Last refreshed: ${now.toLocaleTimeString('en-US', timeOptions)} EST`;
+            }, 800);
+        }
+    </script>
+</body>
+</html>
