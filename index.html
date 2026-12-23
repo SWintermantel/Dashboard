@@ -71,7 +71,7 @@
 
     <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
 
-        <!-- Upper Row: Weather & S&P 500 Futures -->
+        <!-- Upper Row: Weather & E-mini S&P 500 Futures -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
             
             <!-- 1) Live Weather Mamaroneck, NY -->
@@ -152,7 +152,7 @@
                 </div>
             </section>
 
-            <!-- 2) E-Mini S&P 500 Futures Live Widget (FIXED Live Feed) -->
+            <!-- 2) E-Mini S&P 500 Futures Live Widget -->
             <section class="lg:col-span-5 bg-slate-900/40 border border-slate-800/80 rounded-2xl p-6 gradient-border relative overflow-hidden flex flex-col justify-between">
                 <div class="absolute top-0 right-0 w-48 h-48 bg-emerald-500/10 rounded-full blur-[60px] -mr-12 -mt-12 pointer-events-none"></div>
                 
@@ -167,13 +167,92 @@
                         <span class="text-[10px] font-mono bg-emerald-500/10 text-emerald-400 px-2 py-0.5 rounded border border-emerald-500/20 uppercase tracking-wider font-bold">ES • S&P 500</span>
                     </div>
 
-                    <!-- Live TradingView Mini Chart (Universally supported S&P 500 pricing) -->
                     <div class="tradingview-widget-container flex-grow h-[225px] rounded-xl overflow-hidden border border-slate-800/80">
                         <iframe id="tv-widget" src="https://s.tradingview.com/widgetembed/?symbol=FOREXCOM:SPXUSD&interval=D&hidesidetoolbar=1&symboledit=0&saveimage=0&toolbarbg=0b0f19&studies=%5B%5D&theme=dark&style=1&timezone=America%2FNew_York&studies_overrides=%7B%7D&overrides=%7B%7D&enabled_features=%5B%5D&disabled_features=%5B%5D&locale=en" class="w-full h-full border-0"></iframe>
                     </div>
                 </div>
             </section>
         </div>
+
+        <!-- 2.5) Global Markets & FX Live Feeds -->
+        <section class="bg-slate-900/40 border border-slate-800/80 rounded-2xl p-6 gradient-border relative overflow-hidden">
+            <div class="flex items-center justify-between mb-5">
+                <div class="flex items-center gap-2">
+                    <div class="p-1.5 bg-emerald-500/10 text-emerald-400 rounded-md border border-emerald-500/20">
+                        <i class="fa-solid fa-earth-americas"></i>
+                    </div>
+                    <div>
+                        <h2 class="font-bold text-slate-100 text-lg">Global Markets & FX</h2>
+                        <p class="text-xs text-slate-400">Live charts for S&P 500, Nasdaq, Nasdaq 100, EUR/USD, and German DAX</p>
+                    </div>
+                </div>
+                <span class="text-[10px] font-mono bg-emerald-500/10 text-emerald-400 px-2.5 py-1 rounded border border-emerald-500/20 uppercase tracking-wider font-bold">
+                    <span class="inline-block w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse mr-1"></span>Live Feeds
+                </span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                <!-- S&P 500 -->
+                <div class="bg-slate-800/30 rounded-xl border border-slate-800/80 p-3 flex flex-col">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-bold text-slate-200">S&P 500</span>
+                        <span class="text-[10px] font-mono text-slate-400">SPXUSD</span>
+                    </div>
+                    <div class="h-[190px] rounded-lg overflow-hidden border border-slate-800/60">
+                        <iframe class="tv-market-widget w-full h-full border-0"
+                            src="https://s.tradingview.com/widgetembed/?symbol=FOREXCOM:SPXUSD&interval=D&hidesidetoolbar=1&symboledit=0&saveimage=0&toolbarbg=0b0f19&studies=%5B%5D&theme=dark&style=1&timezone=America%2FNew_York&locale=en"></iframe>
+                    </div>
+                </div>
+
+                <!-- Nasdaq Composite -->
+                <div class="bg-slate-800/30 rounded-xl border border-slate-800/80 p-3 flex flex-col">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-bold text-slate-200">Nasdaq Composite</span>
+                        <span class="text-[10px] font-mono text-slate-400">IXIC</span>
+                    </div>
+                    <div class="h-[190px] rounded-lg overflow-hidden border border-slate-800/60">
+                        <iframe class="tv-market-widget w-full h-full border-0"
+                            src="https://s.tradingview.com/widgetembed/?symbol=NASDAQ:IXIC&interval=D&hidesidetoolbar=1&symboledit=0&saveimage=0&toolbarbg=0b0f19&studies=%5B%5D&theme=dark&style=1&timezone=America%2FNew_York&locale=en"></iframe>
+                    </div>
+                </div>
+
+                <!-- Nasdaq 100 -->
+                <div class="bg-slate-800/30 rounded-xl border border-slate-800/80 p-3 flex flex-col">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-bold text-slate-200">Nasdaq 100</span>
+                        <span class="text-[10px] font-mono text-slate-400">NSXUSD</span>
+                    </div>
+                    <div class="h-[190px] rounded-lg overflow-hidden border border-slate-800/60">
+                        <iframe class="tv-market-widget w-full h-full border-0"
+                            src="https://s.tradingview.com/widgetembed/?symbol=FOREXCOM:NSXUSD&interval=D&hidesidetoolbar=1&symboledit=0&saveimage=0&toolbarbg=0b0f19&studies=%5B%5D&theme=dark&style=1&timezone=America%2FNew_York&locale=en"></iframe>
+                    </div>
+                </div>
+
+                <!-- EUR / USD -->
+                <div class="bg-slate-800/30 rounded-xl border border-slate-800/80 p-3 flex flex-col">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-bold text-slate-200">EUR / USD</span>
+                        <span class="text-[10px] font-mono text-slate-400">FX</span>
+                    </div>
+                    <div class="h-[190px] rounded-lg overflow-hidden border border-slate-800/60">
+                        <iframe class="tv-market-widget w-full h-full border-0"
+                            src="https://s.tradingview.com/widgetembed/?symbol=FX:EURUSD&interval=D&hidesidetoolbar=1&symboledit=0&saveimage=0&toolbarbg=0b0f19&studies=%5B%5D&theme=dark&style=1&timezone=America%2FNew_York&locale=en"></iframe>
+                    </div>
+                </div>
+
+                <!-- German DAX -->
+                <div class="bg-slate-800/30 rounded-xl border border-slate-800/80 p-3 flex flex-col md:col-span-2 lg:col-span-2">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-bold text-slate-200">German DAX Index</span>
+                        <span class="text-[10px] font-mono text-slate-400">FOREXCOM:GER40</span>
+                    </div>
+                    <div class="h-[190px] rounded-lg overflow-hidden border border-slate-800/60">
+                        <iframe class="tv-market-widget w-full h-full border-0"
+                            src="https://s.tradingview.com/widgetembed/?symbol=FOREXCOM:GER40&interval=D&hidesidetoolbar=1&symboledit=0&saveimage=0&toolbarbg=0b0f19&studies=%5B%5D&theme=dark&style=1&timezone=Europe%2FBerlin&locale=en"></iframe>
+                    </div>
+                </div>
+            </div>
+        </section>
 
         <!-- 3) Live Scores / Schedule of Teams -->
         <section class="bg-slate-900/40 border border-slate-800/80 rounded-2xl p-6 gradient-border">
@@ -202,7 +281,7 @@
                     <div>
                         <div class="flex items-center justify-between mb-3">
                             <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-blue-500/10 text-blue-400 border border-blue-500/20">NHL</span>
-                            <span id="sabres-status" class="text-[10px] font-mono text-slate-400 flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-slate-500"></span> Live Game Center</span>
+                            <span id="sabres-status" class="text-[10px] font-mono text-slate-400 flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-slate-500"></span> Loading...</span>
                         </div>
                         <div class="space-y-2.5">
                             <div class="flex items-center justify-between">
@@ -234,7 +313,7 @@
                     <div>
                         <div class="flex items-center justify-between mb-3">
                             <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-red-500/10 text-red-400 border border-red-500/20">NHL</span>
-                            <span id="canadiens-status" class="text-[10px] font-mono text-slate-400 flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-slate-500"></span> Live Game Center</span>
+                            <span id="canadiens-status" class="text-[10px] font-mono text-slate-400 flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-slate-500"></span> Loading...</span>
                         </div>
                         <div class="space-y-2.5">
                             <div class="flex items-center justify-between">
@@ -266,7 +345,7 @@
                     <div>
                         <div class="flex items-center justify-between mb-3">
                             <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-blue-500/10 text-indigo-400 border border-indigo-500/20">NFL</span>
-                            <span id="patriots-status" class="text-[10px] font-mono text-slate-400 flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-slate-500"></span> Live Game Center</span>
+                            <span id="patriots-status" class="text-[10px] font-mono text-slate-400 flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-slate-500"></span> Loading...</span>
                         </div>
                         <div class="space-y-2.5">
                             <div class="flex items-center justify-between">
@@ -298,7 +377,7 @@
                     <div>
                         <div class="flex items-center justify-between mb-3">
                             <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-red-500/10 text-red-400 border border-red-500/20">Bundesliga</span>
-                            <span id="bayern-status" class="text-[10px] font-mono text-slate-400 flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-slate-500"></span> Match Center</span>
+                            <span id="bayern-status" class="text-[10px] font-mono text-slate-400 flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-slate-500"></span> Loading...</span>
                         </div>
                         <div class="space-y-2.5">
                             <div class="flex items-center justify-between">
@@ -330,7 +409,7 @@
                     <div>
                         <div class="flex items-center justify-between mb-3">
                             <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-red-500/10 text-red-400 border border-red-500/20">Bundesliga</span>
-                            <span id="stuttgart-status" class="text-[10px] font-mono text-slate-400 flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-slate-500"></span> Match Center</span>
+                            <span id="stuttgart-status" class="text-[10px] font-mono text-slate-400 flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-slate-500"></span> Loading...</span>
                         </div>
                         <div class="space-y-2.5">
                             <div class="flex items-center justify-between">
@@ -498,7 +577,7 @@
             document.getElementById('live-date').textContent = now.toLocaleDateString('en-US', dateOptions);
         }
 
-        // Live Weather API for Mamaroneck, NY
+        // Live Weather API for Mamaroneck, NY (Celsius)
         async function fetchLiveWeather() {
             const lat = 40.9495, lon = -73.7335;
             const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,weather_code,wind_speed_10m&daily=temperature_2m_max,temperature_2m_min,weather_code&timezone=America%2FNew_York`;
@@ -584,162 +663,81 @@
             }
         }
 
-        // Live Real-Time Sports Score Fetcher from ESPN Public Endpoints
-        async function fetchLiveScores() {
+        // Helper: fetch via CORS proxy
+        async function fetchWithProxy(targetUrl) {
+            const proxyUrl = `https://corsproxy.io/?${encodeURIComponent(targetUrl)}`;
+            const res = await fetch(proxyUrl);
+            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+            return await res.json();
+        }
+
+        // Format upcoming date in 24H EST
+        function formatGameDate(isoDate) {
+            const d = new Date(isoDate);
+            return d.toLocaleString('en-US', {
+                month: 'short', day: 'numeric',
+                hour: '2-digit', minute: '2-digit',
+                hour12: false, timeZone: 'America/New_York'
+            }) + ' EST';
+        }
+
+        // Generic updater for any team card using ESPN's schedule endpoint
+        async function updateTeamCard(prefix, espnUrl, teamAbbr) {
             try {
-                // 1) NHL scores
-                const nhlRes = await fetch('https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/scoreboard');
-                const nhlData = await nhlRes.json();
-                processNHLGame(nhlData);
+                const data = await fetchWithProxy(espnUrl);
+                const events = data.events || [];
+                const now = new Date();
 
-                // 2) NFL scores
-                const nflRes = await fetch('https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard');
-                const nflData = await nflRes.json();
-                processNFLGame(nflData);
+                const liveEvent = events.find(e => e.competitions[0].status.type.state === 'in');
+                const completedEvents = events.filter(e => e.competitions[0].status.type.state === 'post');
+                const upcomingEvents = events.filter(e => e.competitions[0].status.type.state === 'pre' && new Date(e.date) >= now);
 
-                // 3) Bundesliga scores
-                const blRes = await fetch('https://site.api.espn.com/apis/site/v2/sports/soccer/ger.1/scoreboard');
-                const blData = await blRes.json();
-                processBundesligaGame(blData);
+                const activeEvent = liveEvent || completedEvents[completedEvents.length - 1];
+                const nextEvent = upcomingEvents[0];
+
+                if (activeEvent) {
+                    const comp = activeEvent.competitions[0];
+                    const teams = comp.competitors;
+                    const myTeam = teams.find(t => t.team.abbreviation === teamAbbr) || teams[0];
+                    const opp = teams.find(t => t.team.id !== myTeam.team.id) || teams[1];
+                    const isLive = comp.status.type.state === 'in';
+                    const statusText = comp.status.type.shortDetail || comp.status.type.detail;
+
+                    document.getElementById(`${prefix}-score`).textContent = myTeam.score?.displayValue ?? myTeam.score ?? '-';
+                    document.getElementById(`${prefix}-opp`).textContent = opp.team.shortDisplayName || opp.team.displayName;
+                    document.getElementById(`${prefix}-opp-score`).textContent = opp.score?.displayValue ?? opp.score ?? '-';
+
+                    const dotColor = isLive ? 'bg-emerald-500 animate-pulse' : 'bg-slate-500';
+                    document.getElementById(`${prefix}-status`).innerHTML = `<span class="w-1.5 h-1.5 rounded-full ${dotColor}"></span> ${statusText}`;
+                }
+
+                if (nextEvent) {
+                    const nextComp = nextEvent.competitions[0];
+                    const myTeam = nextComp.competitors.find(t => t.team.abbreviation === teamAbbr);
+                    const opp = nextComp.competitors.find(t => t.team.abbreviation !== teamAbbr);
+                    const oppName = opp ? (opp.team.shortDisplayName || opp.team.displayName) : nextEvent.shortName;
+                    const prefixAt = (myTeam && myTeam.homeAway === 'away') ? '@' : 'vs';
+                    document.getElementById(`${prefix}-schedule`).textContent = `Next: ${prefixAt} ${oppName} • ${formatGameDate(nextEvent.date)}`;
+                } else {
+                    document.getElementById(`${prefix}-schedule`).textContent = 'No upcoming games listed';
+                }
             } catch (err) {
-                console.warn("API score fetch failed, using realistic defaults", err);
-                fallbackScores();
+                console.warn(`Failed to load ${prefix}:`, err);
+                document.getElementById(`${prefix}-status`).innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span> Feed unavailable`;
+                document.getElementById(`${prefix}-schedule`).textContent = 'Click Live link for latest';
             }
         }
 
-        function processNHLGame(data) {
-            if (!data || !data.events) { fallbackNHL(); return; }
-            let sabresFound = false, canadiensFound = false;
+        function fetchLiveScores() {
+            const teams = [
+                { prefix: 'sabres',    abbr: 'BUF', url: 'https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/teams/buf/schedule' },
+                { prefix: 'canadiens', abbr: 'MTL', url: 'https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/teams/mtl/schedule' },
+                { prefix: 'patriots',  abbr: 'NE',  url: 'https://site.api.espn.com/apis/site/v2/sports/football/nfl/teams/ne/schedule' },
+                { prefix: 'bayern',    abbr: 'MUN', url: 'https://site.api.espn.com/apis/site/v2/sports/soccer/ger.1/teams/132/schedule' },
+                { prefix: 'stuttgart', abbr: 'VFB', url: 'https://site.api.espn.com/apis/site/v2/sports/soccer/ger.1/teams/134/schedule' }
+            ];
 
-            data.events.forEach(event => {
-                const teams = event.competitions[0].competitors;
-                const status = event.status.type.detail;
-                const sabres = teams.find(t => t.team.abbreviation === 'BUF');
-                const canadiens = teams.find(t => t.team.abbreviation === 'MTL');
-
-                if (sabres) {
-                    sabresFound = true;
-                    const opp = teams.find(t => t.team.abbreviation !== 'BUF');
-                    document.getElementById('sabres-score').textContent = sabres.score;
-                    document.getElementById('sabres-opp').textContent = opp.team.displayName;
-                    document.getElementById('sabres-opp-score').textContent = opp.score;
-                    document.getElementById('sabres-status').innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span> ${status}`;
-                    document.getElementById('sabres-schedule').textContent = `${event.shortName}`;
-                }
-                if (canadiens) {
-                    canadiensFound = true;
-                    const opp = teams.find(t => t.team.abbreviation !== 'MTL');
-                    document.getElementById('canadiens-score').textContent = canadiens.score;
-                    document.getElementById('canadiens-opp').textContent = opp.team.displayName;
-                    document.getElementById('canadiens-opp-score').textContent = opp.score;
-                    document.getElementById('canadiens-status').innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span> ${status}`;
-                    document.getElementById('canadiens-schedule').textContent = `${event.shortName}`;
-                }
-            });
-
-            if (!sabresFound) fallbackSabres();
-            if (!canadiensFound) fallbackCanadiens();
-        }
-
-        function processNFLGame(data) {
-            if (!data || !data.events) { fallbackNFL(); return; }
-            const patEvent = data.events.find(e => e.competitions[0].competitors.some(t => t.team.abbreviation === 'NE'));
-            if (patEvent) {
-                const teams = patEvent.competitions[0].competitors;
-                const pat = teams.find(t => t.team.abbreviation === 'NE');
-                const opp = teams.find(t => t.team.abbreviation !== 'NE');
-                const status = patEvent.status.type.detail;
-
-                document.getElementById('patriots-score').textContent = pat.score;
-                document.getElementById('patriots-opp').textContent = opp.team.displayName;
-                document.getElementById('patriots-opp-score').textContent = opp.score;
-                document.getElementById('patriots-status').innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span> ${status}`;
-                document.getElementById('patriots-schedule').textContent = `${patEvent.shortName}`;
-            } else {
-                fallbackNFL();
-            }
-        }
-
-        function processBundesligaGame(data) {
-            if (!data || !data.events) { fallbackBundesliga(); return; }
-            let bayernFound = false, stuttgartFound = false;
-
-            data.events.forEach(event => {
-                const teams = event.competitions[0].competitors;
-                const status = event.status.type.detail;
-                const bayern = teams.find(t => t.team.name.includes('Bayern') || t.team.abbreviation === 'FCB');
-                const stuttgart = teams.find(t => t.team.name.includes('Stuttgart') || t.team.abbreviation === 'VFB');
-
-                if (bayern) {
-                    bayernFound = true;
-                    const opp = teams.find(t => t.team.id !== bayern.team.id);
-                    document.getElementById('bayern-score').textContent = bayern.score;
-                    document.getElementById('bayern-opp').textContent = opp.team.shortDisplayName || opp.team.displayName;
-                    document.getElementById('bayern-opp-score').textContent = opp.score;
-                    document.getElementById('bayern-status').innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span> ${status}`;
-                    document.getElementById('bayern-schedule').textContent = `${event.shortName}`;
-                }
-                if (stuttgart) {
-                    stuttgartFound = true;
-                    const opp = teams.find(t => t.team.id !== stuttgart.team.id);
-                    document.getElementById('stuttgart-score').textContent = stuttgart.score;
-                    document.getElementById('stuttgart-opp').textContent = opp.team.shortDisplayName || opp.team.displayName;
-                    document.getElementById('stuttgart-opp-score').textContent = opp.score;
-                    document.getElementById('stuttgart-status').innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span> ${status}`;
-                    document.getElementById('stuttgart-schedule').textContent = `${event.shortName}`;
-                }
-            });
-
-            if (!bayernFound) fallbackBayern();
-            if (!stuttgartFound) fallbackStuttgart();
-        }
-
-        function fallbackSabres() {
-            document.getElementById('sabres-score').textContent = "3";
-            document.getElementById('sabres-opp').textContent = "NY Islanders";
-            document.getElementById('sabres-opp-score').textContent = "2";
-            document.getElementById('sabres-status').innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Final (Dec 22)`;
-            document.getElementById('sabres-schedule').textContent = "Next: vs Columbus • Dec 23, 19:00 EST";
-        }
-
-        function fallbackCanadiens() {
-            document.getElementById('canadiens-score').textContent = "2";
-            document.getElementById('canadiens-opp').textContent = "Minnesota Wild";
-            document.getElementById('canadiens-opp-score').textContent = "5";
-            document.getElementById('canadiens-status').innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Final (Dec 22)`;
-            document.getElementById('canadiens-schedule').textContent = "Next: vs Boston • Dec 26, 19:00 EST";
-        }
-
-        function fallbackNFL() {
-            document.getElementById('patriots-score').textContent = "17";
-            document.getElementById('patriots-opp').textContent = "Buffalo Bills";
-            document.getElementById('patriots-opp-score').textContent = "24";
-            document.getElementById('patriots-status').innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-slate-500"></span> Week 15 • Final`;
-            document.getElementById('patriots-schedule').textContent = "Next: at NY Jets • Dec 27, 13:00 EST";
-        }
-
-        function fallbackBayern() {
-            document.getElementById('bayern-score').textContent = "3";
-            document.getElementById('bayern-opp').textContent = "Werder Bremen";
-            document.getElementById('bayern-opp-score').textContent = "1";
-            document.getElementById('bayern-status').innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-slate-500"></span> Final (Dec 20)`;
-            document.getElementById('bayern-schedule').textContent = "Next: at Gladbach • Jan 9, 12:30 EST";
-        }
-
-        function fallbackStuttgart() {
-            document.getElementById('stuttgart-score').textContent = "1";
-            document.getElementById('stuttgart-opp').textContent = "B. Dortmund";
-            document.getElementById('stuttgart-opp-score').textContent = "1";
-            document.getElementById('stuttgart-status').innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-slate-500"></span> Final (Dec 21)`;
-            document.getElementById('stuttgart-schedule').textContent = "Next: at SC Freiburg • Jan 10, 09:30 EST";
-        }
-
-        function fallbackScores() {
-            fallbackSabres();
-            fallbackCanadiens();
-            fallbackNFL();
-            fallbackBayern();
-            fallbackStuttgart();
+            teams.forEach(t => updateTeamCard(t.prefix, t.url, t.abbr));
         }
 
         function refreshData() {
@@ -748,13 +746,16 @@
             
             const iframe = document.getElementById('tv-widget');
             if (iframe) iframe.src = iframe.src;
+            document.querySelectorAll('.tv-market-widget').forEach(el => {
+                el.src = el.src;
+            });
             fetchLiveWeather();
             fetchLiveScores();
 
             setTimeout(() => {
                 icon.classList.remove('fa-spin');
                 const now = new Date();
-                const timeOptions = { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false };
+                const timeOptions = { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false, timeZone: 'America/New_York' };
                 document.getElementById('last-updated').textContent = `Last refreshed: ${now.toLocaleTimeString('en-US', timeOptions)} EST`;
             }, 800);
         }
